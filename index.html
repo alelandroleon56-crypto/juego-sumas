@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Juego de sumas escolar para niños. Practica las sumas de forma divertida.">
+  <meta name="theme-color" content="#4F46E5">
+  <title>SumaRápida - Juego de Sumas Escolar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Pantalla de inicio -->
+    <section id="start-screen" class="screen active">
+      <div class="logo">
+        <div class="logo-icon">➕</div>
+        <h1>Suma<span>Rápida</span></h1>
+        <p class="tagline">¡Practica sumas y diviértete!</p>
+      </div>
+
+      <div class="difficulty-selector">
+        <p>Elige la dificultad:</p>
+        <div class="difficulty-buttons">
+          <button class="diff-btn active" data-level="1">Fácil<br><small>1-10</small></button>
+          <button class="diff-btn" data-level="2">Medio<br><small>1-50</small></button>
+          <button class="diff-btn" data-level="3">Difícil<br><small>1-100</small></button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">¡Empezar a jugar!</button>
+      
+      <div class="high-score">
+        <p>Récord: <span id="high-score-value">0</span> puntos</p>
+      </div>
+    </section>
+
+    <!-- Pantalla de juego -->
+    <section id="game-screen" class="screen">
+      <header class="game-header">
+        <div class="stat">
+          <span class="stat-label">Puntos</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Tiempo</span>
+          <span id="timer" class="stat-value">60</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Racha</span>
+          <span id="streak" class="stat-value">0</span>
+        </div>
+      </header>
+
+      <div class="problem-container">
+        <div id="problem" class="problem">
+          <span id="num1">7</span>
+          <span class="operator">+</span>
+          <span id="num2">5</span>
+          <span class="equals">=</span>
+          <span class="question">?</span>
+        </div>
+      </div>
+
+      <div class="answer-area">
+        <input type="number" id="answer-input" inputmode="numeric" pattern="[0-9]*" placeholder="?" autocomplete="off" autofocus>
+        <button id="btn-check" class="btn-check">✓</button>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <div class="progress-bar">
+        <div id="progress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Pantalla de resultados -->
+    <section id="result-screen" class="screen">
+      <div class="result-content">
+        <div id="result-emoji" class="result-emoji">🎉</div>
+        <h2 id="result-title">¡Bien hecho!</h2>
+        <p class="final-score">Puntuación: <strong id="final-score">0</strong></p>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-card-value" id="correct-count">0</span>
+            <span class="stat-card-label">Correctas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-value" id="wrong-count">0</span>
+            <span class="stat-card-label">Incorrectas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-value" id="best-streak">0</span>
+            <span class="stat-card-label">Mejor racha</span>
+          </div>
+        </div>
+
+        <div class="result-buttons">
+          <button id="btn-play-again" class="btn-primary">Jugar de nuevo</button>
+          <button id="btn-home" class="btn-secondary">Menú principal</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
